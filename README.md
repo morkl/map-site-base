@@ -1,4 +1,4 @@
-# Map thing 🗺️
+# Mori Calliope's 5TH anniversary project website 🗺️
 
 This is a base project for a site to showcase photos in a map.
 
