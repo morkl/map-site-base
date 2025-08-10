@@ -1,3 +1,3 @@
 export function getImagePreviewUrl(entry) {
-  return "/photos/" + entry.name + ".png";
+  return "https://morisrealm.rip/photos/" + entry.name + ".png";
 }
