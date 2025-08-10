@@ -1,10 +1,10 @@
 # Mori Calliope's 5TH anniversary project website 🗺️
 
-This is a base project for a site to showcase photos in a map.
+This is project is for a site to showcase photos in a map.
+This project is scoped to be hosted on Cloudflare Workers (Static Pages) using a public R2 Bucket for static assets
 
-Feel free to fork and adapt for your own purposes!
-
-Demo: https://map-site-base.pages.dev/
+Forked from: https://github.com/morkl/map-site-base
+Forked Demo: https://map-site-base.pages.dev/
 
 ## Customizing
 
@@ -45,3 +45,5 @@ If `editingEnabled` is `true`, you can enter editing mode by pressing the edit b
 Select an entry in the map and drag it to move it around.
 
 The right panel shows the currently selected entry, the current overrides, and the full data with the overrides applied.
+
+
