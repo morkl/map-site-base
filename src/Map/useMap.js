@@ -3,7 +3,8 @@ import { settings } from "../Customize/settings.js";
 import TileLayer from "ol/layer/Tile";
 import { OSM, StadiaMaps } from "ol/source";
 import Map from "ol/Map";
-import { defaults } from "ol/control";
+import { defaults as controlDefaults } from "ol/control";
+import { defaults as interactionDefaults } from "ol/interaction";
 import View from "ol/View";
 import { useTheme } from "../Theme/useTheme.jsx";
 import { useGeographic } from "ol/proj";
@@ -82,7 +83,7 @@ export function useMap(containerRef) {
       });
 
     const map = new Map({
-      controls: defaults({
+      controls: controlDefaults({
         zoom: false,
       }),
       layers,
@@ -90,6 +91,10 @@ export function useMap(containerRef) {
       view: new View({
         center: [0, -30],
         zoom: 2,
+      }),
+      interactions: interactionDefaults({
+        altShiftDragRotate: false,
+        pinchRotate: false,
       }),
     });
 
