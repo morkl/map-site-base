@@ -313,11 +313,11 @@ export function MainMapView() {
       if (clusters.length > 0) {
         this.getTargetElement().style.cursor = "pointer";
 
-        if (clusters.length === 1) {
+        if (settings.preloadOnHover && clusters.length === 1) {
           const features = clusters[0].get("features");
           if (features.length === 1) {
             const single = features[0];
-            const thumb = single.get("data").thumb;
+            const thumb = getImagePreviewUrl(single.get("data"));
             preload(thumb);
           }
         }

@@ -17,4 +17,5 @@ export const settings = {
   popupArrowHeight: 10,
   popupArrowWidth: 20,
   popupGap: 5, // gap between popup arrow and the actual map point
+  preloadOnHover: true,
 };
