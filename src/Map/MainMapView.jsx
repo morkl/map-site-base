@@ -49,6 +49,7 @@ import { useMap } from "./useMap.js";
 import { getUniqueId } from "../Customize/getUniqueId.js";
 import { getImagePreviewUrl } from "../Customize/getImagePreviewUrl.js";
 import { getIconUrl } from "../Customize/getIconUrl.js";
+import { getIconOffset } from "../Customize/getIconOffset.js";
 
 const styleCache = {};
 const editingStyle = new Style({
@@ -182,12 +183,16 @@ export function MainMapView() {
 
         if (count === 1) {
           styleCache[s][count] ??= {};
-          const icon = getIconUrl(features[0].get("data"));
-          return (styleCache[s][icon] ??= new Style({
+          const entry = features[0].get("data");
+          const src = getIconUrl(entry);
+          const offset = getIconOffset(entry, data);
+          return (styleCache[s][src + "|" + offset.join(",")] ??= new Style({
             image: new Icon({
-              src: icon,
+              src,
               height: s,
               anchor: [0.5, 0.5],
+              offset,
+              size: [s, s],
             }),
           }));
         }
@@ -195,47 +200,59 @@ export function MainMapView() {
         const dy = s / 2;
         const dx = s / 3;
 
-        const icons = features
-          .slice(0, 3)
-          .map((x) => getIconUrl(x.get("data")));
-        return (styleCache[s][icons.join("|")] ??= [
+        const icons = features.slice(0, 3).map((x) => {
+          const entry = x.get("data");
+          return [getIconUrl(entry), getIconOffset(entry, data)];
+        });
+        debugger;
+        return (styleCache[s][icons.map((x) => x[1]).join("|")] ??= [
           ...(count > 2
             ? [
                 new Style({
                   image: new Icon({
-                    src: icons[0],
+                    src: icons[0][0],
                     height: s,
                     displacement: [dx, dy],
+                    size: [s, s],
+                    offset: icons[0][1],
                   }),
                 }),
                 new Style({
                   image: new Icon({
-                    src: icons[1],
+                    src: icons[1][0],
                     height: s,
                     displacement: [-dx, dy],
+                    size: [s, s],
+                    offset: icons[1][1],
                   }),
                 }),
                 new Style({
                   image: new Icon({
-                    src: icons[2],
+                    src: icons[2][0],
                     height: s,
                     displacement: [0, 0],
+                    size: [s, s],
+                    offset: icons[2][1],
                   }),
                 }),
               ]
             : [
                 new Style({
                   image: new Icon({
-                    src: icons[0],
+                    src: icons[0][0],
                     height: s,
                     displacement: [-dx, 0],
+                    size: [s, s],
+                    offset: icons[0][1],
                   }),
                 }),
                 new Style({
                   image: new Icon({
-                    src: icons[1],
+                    src: icons[1][0],
                     height: s,
                     displacement: [dx, 0],
+                    size: [s, s],
+                    offset: icons[1][1],
                   }),
                 }),
               ]),
