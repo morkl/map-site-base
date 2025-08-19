@@ -48,6 +48,7 @@ import { useMapCenter } from "./useMapCenter.js";
 import { useMap } from "./useMap.js";
 import { getUniqueId } from "../Customize/getUniqueId.js";
 import { getImagePreviewUrl } from "../Customize/getImagePreviewUrl.js";
+import { getIconUrl } from "../Customize/getIconUrl.js";
 
 const styleCache = {};
 const editingStyle = new Style({
@@ -181,12 +182,12 @@ export function MainMapView() {
 
         if (count === 1) {
           styleCache[s][count] ??= {};
-          const icon = features[0].get("icon");
-          return (styleCache[s][count][icon] ??= new Style({
+          const icon = getIconUrl(features[0].get("data"));
+          return (styleCache[s][icon] ??= new Style({
             image: new Icon({
-              src: settings.icons[icon].src,
-              height: s * settings.icons[icon].scale,
-              anchor: settings.icons[icon].anchor,
+              src: icon,
+              height: s,
+              anchor: [0.5, 0.5],
             }),
           }));
         }
@@ -194,26 +195,29 @@ export function MainMapView() {
         const dy = s / 2;
         const dx = s / 3;
 
-        return (styleCache[s][count] ??= [
+        const icons = features
+          .slice(0, 3)
+          .map((x) => getIconUrl(x.get("data")));
+        return (styleCache[s][icons.join("|")] ??= [
           ...(count > 2
             ? [
                 new Style({
                   image: new Icon({
-                    src: settings.icons[settings.iconClusterIcons[1][0]].src,
+                    src: icons[0],
                     height: s,
                     displacement: [dx, dy],
                   }),
                 }),
                 new Style({
                   image: new Icon({
-                    src: settings.icons[settings.iconClusterIcons[1][1]].src,
+                    src: icons[1],
                     height: s,
                     displacement: [-dx, dy],
                   }),
                 }),
                 new Style({
                   image: new Icon({
-                    src: settings.icons[settings.iconClusterIcons[1][2]].src,
+                    src: icons[2],
                     height: s,
                     displacement: [0, 0],
                   }),
@@ -222,14 +226,14 @@ export function MainMapView() {
             : [
                 new Style({
                   image: new Icon({
-                    src: settings.icons[settings.iconClusterIcons[0][0]].src,
+                    src: icons[0],
                     height: s,
                     displacement: [-dx, 0],
                   }),
                 }),
                 new Style({
                   image: new Icon({
-                    src: settings.icons[settings.iconClusterIcons[0][1]].src,
+                    src: icons[1],
                     height: s,
                     displacement: [dx, 0],
                   }),
