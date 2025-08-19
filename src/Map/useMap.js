@@ -89,7 +89,7 @@ export function useMap(containerRef) {
       layers,
       target: containerRef.current,
       view: new View({
-        center: [0, -30],
+        center: [0, 15],
         zoom: 2,
       }),
       interactions: interactionDefaults({
