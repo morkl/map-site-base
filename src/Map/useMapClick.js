@@ -11,7 +11,7 @@ export function useMapClick(
   vectorLayer,
 ) {
   useEffect(() => {
-    if (!map || !enabled) {
+    if (!map || !enabled || !vectorLayer) {
       return;
     }
 
